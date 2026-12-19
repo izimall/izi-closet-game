@@ -42,3 +42,16 @@ test('challenge URL strips unrelated parameters and personal data',()=>{
 test('seasonal theme uses Korean calendar month',()=>{
   assert.equal(m.seasonal(new Date('2026-12-31T15:00:00Z')),'새해 옷장');
 });
+test('actual photos are newest-first and duplicates/private/sold-out entries excluded',()=>{
+ const base={name:'테스트용',image:'images/a.webp',tags:[],published:true};
+ const input=[{...base,id:'old',photoHash:'same',takenAt:'2026-12-01'},
+ {...base,id:'new',photoHash:'same',takenAt:'2026-12-19'},
+ {...base,id:'mid',image:'images/b.webp',takenAt:'2026-12-18'},
+ {...base,id:'private',published:false},{...base,id:'sold',available:false}];
+ assert.deepEqual(m.photos(input).map(x=>x.id),['new','mid']);
+ assert.equal(m.photoTournament(input).length,0);
+ const pool=Array.from({length:9},(_,i)=>({...base,id:'p'+i,image:'images/p'+i+'.webp',takenAt:'2026-12-'+String(i+10)}));
+ const picks=m.photoTournament(pool);
+ assert.equal(picks.length,8);assert.equal(new Set(picks.map(x=>x.id)).size,8);assert.equal(picks[0].id,'p8');
+ const t=m.tournament(picks,()=>.5);for(let i=0;i<7;i++)assert.ok(t.choose(t.state().pair[0].id));assert.ok(t.state().winner);
+});

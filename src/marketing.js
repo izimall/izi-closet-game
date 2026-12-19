@@ -68,6 +68,24 @@ const IziMarketing = (() => {
     return /^(\.\/)?images\/[a-zA-Z0-9_./-]+\.(png|jpe?g|webp)$/i.test(url)&&!url.includes('..')||
       /^https:\/\/[^\s"'<>]+$/i.test(url);
   }
+  // Photo-only listings may be shown before price/stock confirmation.
+  // Explicitly unavailable or unpublished items remain private.
+  function photos(items) {
+    if(!Array.isArray(items))return [];
+    const seen=new Set(), ids=new Set();
+    return items.filter(p=>p && p.published===true && p.available!==false &&
+      typeof p.id==='string' && /^[a-zA-Z0-9_-]{1,64}$/.test(p.id) &&
+      typeof p.name==='string' && p.name.trim() && safeImage(p.image) && Array.isArray(p.tags))
+      .sort((a,b)=>(Date.parse(b.takenAt)||0)-(Date.parse(a.takenAt)||0)||a.id.localeCompare(b.id))
+      .filter(p=>{const key=p.photoHash||p.image;if(seen.has(key)||ids.has(p.id))return false;seen.add(key);ids.add(p.id);return true;});
+  }
+  function photoTournament(items){
+    const list=photos(items);return list.length>=8?list.slice(0,8):[];
+  }
+  function recommendPhotos(items,type,limit=2){
+    const list=photos(items), relevant=list.filter(p=>p.tags.includes(type));
+    return [...relevant,...list.filter(p=>!relevant.includes(p))].slice(0,limit);
+  }
   function recommend(products,type,limit=3){
     const list=published(products), relevant=list.filter(p=>p.tags.includes(type));
     return [...relevant,...list.filter(p=>!relevant.includes(p))].slice(0,limit);
@@ -88,6 +106,6 @@ const IziMarketing = (() => {
     return MONTHS[m-1];
   }
   function money(price){return Number(price).toLocaleString('ko-KR')+'원';}
-  return {TYPES,BY_STYLE,LOOKS,MONTHS,classify,current,remember,published,recommend,tournament,safeImage,shareUrl,seasonal,source,money};
+  return {TYPES,BY_STYLE,LOOKS,MONTHS,classify,current,remember,published,recommend,tournament,photos,photoTournament,recommendPhotos,safeImage,shareUrl,seasonal,source,money};
 })();
 if(typeof module!=='undefined')module.exports=IziMarketing;
