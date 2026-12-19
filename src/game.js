@@ -1,7 +1,7 @@
 {
 const BRAND = DESIGN.brand;
 const TITLE = `곰돌이의 ${BRAND} 옷장`;
-const ADDRESS = '대전시 동구 홍도동 59-3, 1층';
+const ADDRESS = '대전시 동구 동산초교로 22번길45, 1층';
 const MAP = 'https://map.naver.com/p/entry/place/1518251700?c=14.00,0,0,0,dh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612191639%26locale%3Dko%26svcName%3Dmap_pcv5';
 const ROUNDS = CatchGame.rounds;
 const MARKS = { lightning: '번개 손', fast: '빠름', good: '좋아요', close: '아슬아슬', miss: '놓침' };
@@ -104,7 +104,7 @@ function mountGame(root, design, derive) {
   root.className = 'izi-shell';
   root.innerHTML = `<header class="izi-header"><div class="izi-brand">${logo}</div><span class="izi-tag">옷장 게임</span></header>
     <main id="izi-screen"></main>
-    <footer class="izi-footer"><span aria-hidden="true">✧</span> ${BRAND} · 여성 보세 의류 <span aria-hidden="true">✧</span></footer>`;
+    <footer class="izi-footer"><span aria-hidden="true">✧</span> ${BRAND} · 동대문 여성 의류 <span aria-hidden="true">✧</span></footer>`;
   const screen = root.querySelector('#izi-screen');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let session;
@@ -272,7 +272,7 @@ function mountGame(root, design, derive) {
       <p class="izi-rank">${rank}</p><p class="izi-description">${choice.name} · ${ROUNDS}번 중 ${caught}번 잡았어요</p></div>
       <section class="card izi-store" aria-labelledby="izi-store-title">
         <div class="izi-store-head"><div class="izi-brand" aria-hidden="true">${logo}</div><span class="izi-tag">매장 안내</span></div>
-        <h2 id="izi-store-title">${BRAND} 여성 보세 의류</h2>
+        <h2 id="izi-store-title">${BRAND} 여성 의류</h2>
         <p>오늘 뭐 입을지 고민이라면? ${BRAND}에서 나만의 스타일을 찾아보세요!</p>
         <p class="izi-address">${icon('pin')} ${ADDRESS}</p>
         <a class="btn p izi-button izi-trailing" href="${MAP}" target="_blank" rel="noopener noreferrer"><span>📍 이지 매장 위치 보기</span><span class="izi-sr"> (새 탭)</span>${icon('external')}</a>
