@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF9F2">
-<title>곰돌이의 이지(izi) 옷장 🧸</title>
+<title>곰돌이의 이지 옷장 게임 2.0 🧸</title>
 <script>
 // 바꿀 값은 이 DESIGN 하나뿐이에요. 아래 모든 화면이 이 값을 따라 바뀌어요.
 const DESIGN = {
@@ -14,11 +14,11 @@ const DESIGN = {
   font: { family: "Pretendard Variable", css: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" }, // 글꼴 이름과 글꼴 CSS 주소
   radius: { button: 16, card: 24 },   // 모서리 둥글기(px). 알약 버튼은 button을 999로
   products: [                         // 상품 3개. label은 이름, mark는 그림이 없을 때 크게 보일 글자, image는 그림 주소
-    { label: "러블리 원피스", mark: "🌸", image: "" },
-    { label: "포근한 데일리 니트", mark: "🧶", image: "" },
-    { label: "트렌디한 청바지", mark: "👖", image: "" }
+    { label: "러블리룩", mark: "🌸", image: "./assets/winter-2026/pink-knit.webp" },
+    { label: "데일리 니트", mark: "🧶", image: "./assets/winter-2026/olive-knit.webp" },
+    { label: "트렌디 데님", mark: "👖", image: "./assets/winter-2026/black-shearling.webp" }
   ],
-  preview: { title: "곰돌이의 이지(izi) 옷장 🧸", adTitle: "이지(izi) 여성 보세 의류", adCopy: "오늘 뭐 입을지 고민이라면? 이지(izi)에서 나만의 스타일을 찾아보세요!", adButton: "이지 매장 위치 보기" }
+  preview: { title: "곰돌이의 이지 옷장 게임 2.0 🧸", adTitle: "이지(izi) 여성 의류", adCopy: "오늘 뭐 입을지 고민이라면? 이지(izi)에서 나만의 스타일을 찾아보세요!", adButton: "이지 매장 위치 보기" }
 };
 </script>
 <link rel="stylesheet" href="./src/game.css">
@@ -189,6 +189,8 @@ document.getElementById('sel').onclick=()=>{ta.focus();ta.select();try{navigator
 if(new URLSearchParams(location.search).get('view')==='design-system') render();
 </script>
 <script src="./src/catch.js"></script>
+<script src="./src/analytics.js"></script>
+<script src="./src/catalog.js"></script>
 <script src="./src/game.js"></script>
 </body>
 </html>

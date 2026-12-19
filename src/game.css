@@ -256,7 +256,7 @@ body.izi-page {
   border-radius: .65rem;
   pointer-events: none;
 }
-.izi-target svg { width: 90%; height: 96%; }
+.izi-target img { width: 100%; height: 100%; object-fit: cover; object-position: center 23%; border-radius: inherit; }
 .izi-lane[data-state="caught"] .izi-target, .izi-lane[data-state="missed"] .izi-target { opacity: 0; }
 .izi-lane[data-state="falling"] .izi-target { background: var(--izi-blossom); }
 .izi-feedback { position: absolute; inset: 0; pointer-events: none; }
@@ -297,6 +297,62 @@ body.izi-page {
 .izi-store-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; }
 .izi-store-actions .izi-button { padding-inline: .25rem; font-size: .875rem; }
 .izi-result-actions { margin-top: .75rem; }
+.izi-select #izi-quiz, .izi-store #izi-address-copy, .izi-showroom > a { margin-top: .65rem; }
+.izi-text-button {
+  display: block;
+  min-height: 44px;
+  margin: .25rem auto 0;
+  border: 0;
+  background: transparent;
+  color: var(--izi-dark);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.izi-question {
+  margin: .75rem 0;
+  padding: .75rem;
+  border: 1px solid var(--izi-edge);
+  border-radius: var(--rb);
+}
+.izi-question label { display: flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; }
+.izi-quiz #izi-skip { margin-top: .5rem; }
+.izi-recommendations { margin: 1rem 0; }
+.izi-recommendations .izi-description { margin-bottom: .8rem; }
+.izi-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.izi-product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--izi-edge);
+  border-radius: var(--rb);
+  background: var(--paper);
+  color: var(--izi-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.izi-product img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 23%; }
+.izi-product-copy { display: grid; padding: .6rem; gap: .15rem; }
+.izi-product-copy span { font-size: .85rem; }
+.izi-filters { display: flex; flex-wrap: wrap; gap: .35rem; margin: .9rem 0; }
+.izi-filters button, .izi-share-tools select {
+  min-height: 44px;
+  padding: .4rem .7rem;
+  border: 1px solid var(--izi-edge);
+  border-radius: .65rem;
+  background: var(--paper);
+  color: var(--izi-dark);
+  font: inherit;
+}
+.izi-filters button { cursor: pointer; }
+.izi-filters [aria-pressed="true"] { background: var(--izi-blossom); }
+.izi-product-photos { display: grid; gap: .65rem; margin: 1rem 0; }
+.izi-product-photos img { display: block; width: 100%; border-radius: var(--rb); }
+.izi-share-tools :is(button, label, select) { margin-top: .4rem; }
+.izi-share-tools label { display: inline-block; margin-right: .5rem; }
 .izi-round-details { margin-top: .5rem; font-size: .875rem; }
 .izi-round-details summary { cursor: pointer; padding-block: .6rem; }
 .izi-round-details ol { margin: 0; padding: 0; list-style: none; }
