@@ -2,7 +2,7 @@
 const BRAND = DESIGN.brand;
 const TITLE = `곰돌이의 ${BRAND} 옷장`;
 const ADDRESS = '대전시 동구 홍도동 59-3, 1층';
-const MAP = `https://map.naver.com/p/search/${encodeURIComponent('대전시 동구 홍도동 59-3')}`;
+const MAP = 'https://map.naver.com/p/entry/place/1518251700?c=14.00,0,0,0,dh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612191639%26locale%3Dko%26svcName%3Dmap_pcv5';
 const ROUNDS = CatchGame.rounds;
 const MARKS = { lightning: '번개 손', fast: '빠름', good: '좋아요', close: '아슬아슬', miss: '놓침' };
 const STYLES = [
