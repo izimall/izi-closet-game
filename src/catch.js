@@ -2,6 +2,7 @@
 const CatchGame = (() => {
   const rounds = 5;
   const fallRange = [1450, 2300];
+  const fastSpeedMultiplier = 2.5;
   const maxFrameStepMs = 50;
   const delayRange = [500, 1800];
   const wrongTapMs = 600;
@@ -14,13 +15,12 @@ const CatchGame = (() => {
   ];
   const miss = { id: 'miss', points: 0 };
 
-  function shuffledLanes() {
-    const lanes = Array.from({ length: rounds }, (_, index) => index);
-    for (let index = lanes.length - 1; index > 0; index--) {
+  function shuffle(items) {
+    for (let index = items.length - 1; index > 0; index--) {
       const other = Math.floor(Math.random() * (index + 1));
-      [lanes[index], lanes[other]] = [lanes[other], lanes[index]];
+      [items[index], items[other]] = [items[other], items[index]];
     }
-    return lanes;
+    return items;
   }
 
   function gradeFor(fallen) {
@@ -29,7 +29,9 @@ const CatchGame = (() => {
   }
 
   function create(view, reducedMotion) {
-    const order = shuffledLanes();
+    const order = shuffle(Array.from({ length: rounds }, (_, index) => index));
+    const speeds = shuffle(Array.from({ length: rounds }, (_, index) =>
+      index < Math.floor(rounds / 2) ? fastSpeedMultiplier : 1));
     const records = [];
     let live = null;
     let running = false;
@@ -66,7 +68,7 @@ const CatchGame = (() => {
     function drop() {
       const index = order[records.length];
       const [min, max] = fallRange;
-      const fallMs = min + Math.random() * (max - min);
+      const fallMs = (min + Math.random() * (max - min)) / speeds[records.length];
       live = { index, fallMs, lastFrameAt: performance.now(), elapsed: 0, position: 0 };
       view.drop(index);
       frame = requestAnimationFrame(tick);
