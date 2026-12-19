@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F2">
+<title>곰돌이의 이지(izi) 옷장 🧸</title>
+<script>
+// 바꿀 값은 이 DESIGN 하나뿐이에요. 아래 모든 화면이 이 값을 따라 바뀌어요.
+const DESIGN = {
+  brand: "이지(izi)",                  // 가게 이름
+  logo: "",                           // 로고 그림 주소. 비우면 가게 이름 첫 글자가 보여요
+  colors: { main: "#F6B8C8", background: "#FFF9F2", accent: "#F6B8C8", text: "#795548" }, // 메인(버튼·강조 글자) · 바탕(페이지) · 강조(그림) · 글자(본문)
+  font: { family: "Pretendard Variable", css: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" }, // 글꼴 이름과 글꼴 CSS 주소
+  radius: { button: 16, card: 24 },   // 모서리 둥글기(px). 알약 버튼은 button을 999로
+  products: [                         // 상품 3개. label은 이름, mark는 그림이 없을 때 크게 보일 글자, image는 그림 주소
+    { label: "러블리 원피스", mark: "🌸", image: "" },
+    { label: "포근한 데일리 니트", mark: "🧶", image: "" },
+    { label: "트렌디한 청바지", mark: "👖", image: "" }
+  ],
+  preview: { title: "곰돌이의 이지(izi) 옷장 🧸", adTitle: "이지(izi) 여성 보세 의류", adCopy: "오늘 뭐 입을지 고민이라면? 이지(izi)에서 나만의 스타일을 찾아보세요!", adButton: "이지 매장 위치 보기" }
+};
+</script>
+<link rel="stylesheet" href="./src/game.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#191f28;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(100% - 32px,1080px);margin:0 auto;padding:40px 0 72px}
+section.sec{margin-top:56px}
+h1{font-size:1.75rem;margin:0;letter-spacing:-.03em}
+h2{font-size:1.25rem;margin:0 0 6px;letter-spacing:-.02em}
+.lead{margin:0 0 20px;color:#6b7684;font-size:.9375rem}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hq{width:56px;height:56px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:1.5rem}
+.hq img,.lg img{width:100%;height:100%;object-fit:cover;display:block}
+.head small{display:block;color:#6b7684;font-size:.9375rem}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.swatch{border-radius:20px;background:#f2f4f6;overflow:hidden}
+.swatch i{display:block;height:96px;border-bottom:1px solid rgba(0,0,0,.06)}
+.swatch div{padding:14px 16px}
+.swatch b{display:block;font-size:1rem}
+.swatch code{font-size:.875rem;color:#4e5968}
+.swatch p{margin:4px 0 0;font-size:.8125rem;color:#6b7684}
+.derived{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:20px}
+.dv{font-size:.75rem;color:#4e5968}
+.dv i{display:block;height:36px;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:6px}
+.dv b{display:block;font-size:.75rem;color:#191f28}
+.stage{padding:28px;border-radius:24px;background:var(--page)}
+.stage .s{display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:0;font:inherit;font-weight:700;font-size:17px;min-height:56px;padding:12px 24px;cursor:default;border-radius:var(--rb)}
+.btn.p{background:var(--action);color:var(--actionInk)}
+.btn.s2{background:var(--wash);color:var(--ink)}
+.btn.ad{background:var(--action);color:var(--actionInk)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:12px}
+.tile{background:var(--wash);border-radius:var(--rc);padding:10px 10px 14px;text-align:center;font-weight:600;font-size:15px;color:var(--ink)}
+.slot{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:calc(var(--rc) * .6);background:var(--paper);color:var(--accent);font-size:44px;font-weight:700;line-height:1;margin-bottom:10px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card{background:var(--wash);border-radius:var(--rc);padding:20px;max-width:340px;color:var(--ink)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:15px}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--wash);color:var(--muted);font-size:13px;font-weight:600}
+.type{display:grid;gap:14px}
+.type div{padding:16px 20px;border-radius:16px;background:#f2f4f6}
+.type small{display:block;color:#6b7684;font-size:.8125rem;margin-bottom:4px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;justify-items:center}
+.cap{margin:0 0 10px;font-weight:700;font-size:.9375rem;text-align:center}
+.phone{width:min(100%,320px);height:640px;border-radius:32px;border:1px solid rgba(0,0,0,.1);background:var(--page);color:var(--ink);padding:20px 18px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent);margin:0}
+.lg{width:26px;height:26px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--hero);color:var(--heroInk);font-size:13px;font-weight:700;flex:none}
+.phone h3{margin:12px 0 8px;font-size:26px;line-height:1.36;letter-spacing:-.03em;white-space:pre-line}
+.phone .sub{margin:0;font-size:15px;color:var(--muted);line-height:1.55}
+.phone .grow{flex:1;display:grid;place-items:center;min-height:0}
+.phone .slot{width:70%;margin:0}
+.phone .btn{width:100%;min-height:52px;font-size:16px}
+.phone .stack{display:grid;gap:8px}
+.ptiles{display:grid;gap:8px;margin-top:8px}
+.ptile{display:flex;align-items:center;gap:12px;background:var(--wash);border-radius:var(--rb);padding:10px 14px;font-weight:600;font-size:15px}
+.ptile .slot{width:44px;height:44px;margin:0;font-size:22px;border-radius:10px;flex:none}
+.ptile.on{background:color-mix(in srgb,var(--accent) 10%,var(--paper));box-shadow:inset 0 0 0 2px var(--hero);color:var(--hero)}
+.hud{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 12px}
+.hud small{display:block;font-size:12px;color:var(--muted)}
+.hud b{font-size:26px;letter-spacing:-.03em}
+.dots{display:flex;gap:5px;padding-bottom:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--wash)}.dots i.f{background:var(--accent)}
+.field{position:relative;flex:1;display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--rc);background:var(--wash);overflow:hidden;padding-left:26px}
+.lane{position:relative;box-shadow:inset 1px 0 0 rgba(0,0,0,.05)}
+.stick{position:absolute;left:50%;margin-left:-11px;width:22px;height:96px;border-radius:12px;background:var(--accent)}
+.key{position:absolute;bottom:10px;left:50%;margin-left:-14px;width:28px;height:28px;border-radius:9px;background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.zone{position:absolute;left:0;right:0;border-top:1px dashed rgba(0,0,0,.14);padding:3px 0 0 4px;font-size:10px;font-weight:700;color:var(--muted)}
+.zone.z1{top:0;background:color-mix(in srgb,var(--accent) 14%,transparent);height:20%}
+.zone.z2{top:20%}.zone.z3{top:45%}.zone.z4{top:70%}
+.adtag{margin-left:auto;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--wash);color:var(--muted)}
+.phone .adimg{margin:14px 0}
+.phone .adimg .slot{width:100%;aspect-ratio:4/3;border-radius:var(--rc)}
+.copy{margin:0 0 14px;font-size:15px;color:var(--muted);white-space:pre-line}
+.shareimg{container-type:inline-size;width:min(100%,720px);aspect-ratio:1200/630;border-radius:20px;background:var(--page);border:1px solid rgba(0,0,0,.1);overflow:hidden;color:var(--ink);padding:5cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between}
+.shareimg .pb{font-size:3cqw}
+.shareimg .lg{width:4.6cqw;height:4.6cqw;border-radius:1.2cqw;font-size:2.4cqw}
+.shareimg .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
+.shareimg h3{margin:0;font-size:6.2cqw;line-height:1.25;letter-spacing:-.03em;white-space:pre-line}
+.shareimg .three{display:grid;grid-template-columns:repeat(3,13cqw);gap:2cqw}
+.shareimg .three .slot{margin:0;font-size:6cqw;border-radius:2cqw;background:var(--wash)}
+.fav{width:180px;height:180px;border-radius:calc(var(--rc) * 1.2);overflow:hidden;display:grid;place-items:center;background:var(--hero);color:var(--heroInk);font-size:88px;font-weight:700}
+.fav img{width:100%;height:100%;object-fit:cover}
+.note{margin:10px 0 0;font-size:.875rem;color:#6b7684}
+.two{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+textarea{width:100%;min-height:210px;border:0;border-radius:16px;background:#f2f4f6;padding:16px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#191f28;resize:vertical}
+.pbtn{margin-top:12px;border:0;border-radius:14px;background:#191f28;color:#fff;font:inherit;font-weight:700;padding:14px 22px;min-height:52px;cursor:pointer}
+.pbtn:focus-visible,textarea:focus-visible{outline:3px solid #3182f6;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+// ---- 계산 도우미 (바꾸지 않아요) ----
+function rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16));}
+function hex(a){return '#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
+function mix(a,b,t){const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v*t+y[i]*(1-t)));}
+function isDark(h){const [r,g,b]=rgb(h);return (0.299*r+0.587*g+0.114*b)/255<0.6;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function derive(c){
+  const bg=c.background,main=c.main,tx=c.text,ac=c.accent;
+  const ink=isDark(main)?'#ffffff':tx;
+  return {
+    page:hex(rgb(bg)),paper:mix('#ffffff',bg,.7),ink:hex(rgb(tx)),muted:mix(tx,bg,.62),wash:mix(tx,bg,.06),
+    hero:hex(rgb(main)),heroGlow:mix(main,bg,.16),heroInk:ink,
+    accent:hex(rgb(main)),action:hex(rgb(main)),actionInk:ink,
+    art:hex(rgb(ac)),artAlt:mix(ac,main,.7)
+  };
+}
+const D=DESIGN, K=derive(D.colors), P=D.preview, pr=D.products;
+const ini=esc((D.brand||'?').trim().charAt(0));
+// 글꼴 불러오기
+if(D.font.css){const l=document.createElement('link');l.rel='stylesheet';l.href=D.font.css;document.head.appendChild(l);}
+document.body.style.fontFamily='"'+D.font.family+'","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+const root=document.documentElement.style;
+Object.entries(K).forEach(([k,v])=>root.setProperty('--'+k,v));
+root.setProperty('--rb',D.radius.button+'px');root.setProperty('--rc',D.radius.card+'px');
+
+const logo=(cls)=>D.logo?`<span class="${cls}"><img src="${esc(D.logo)}" alt=""></span>`:`<span class="${cls}">${ini}</span>`;
+const slot=(p,extra='')=>`<div class="slot" ${extra}>${p.image?`<img src="${esc(p.image)}" alt="">`:esc(p.mark)}</div>`;
+const adSlot={mark:'★',image:''};
+const brandLine=()=>`<p class="pb">${logo('lg')}${esc(D.brand)}</p>`;
+
+const swInfo=[['메인','main','버튼 · 강조 글자'],['바탕','background','페이지'],['강조','accent','그림 · 막대'],['글자','text','본문']];
+const dKeys=['page','paper','ink','muted','wash','hero','heroGlow','heroInk','accent','action','actionInk','art','artAlt'];
+
+const phones=[
+ ['첫 화면',`${brandLine()}<h3>${esc(P.title)}</h3><p class="sub">${esc(D.brand)} 상품을 고르면 그 상품이 막대가 돼요.</p><div class="grow">${slot(pr[0])}</div><div class="btn p">게임 시작</div>`],
+ ['상품 고르기',`<h3 style="margin-top:8px">어떤 상품으로<br>도전할래요?</h3><div class="ptiles">${pr.map((p,i)=>`<div class="ptile${i===0?' on':''}">${slot(p)}${esc(p.label)}</div>`).join('')}</div><div style="flex:1"></div><div class="btn p">게임 시작</div>`],
+ ['게임',`<div class="hud"><div><small>점수</small><b>240</b></div><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div><div style="text-align:right"><small>최고 반응</small><b style="font-size:17px">0.31초</b></div></div><div class="field"><div class="lane"><div class="stick" style="top:8%"></div><div class="key">1</div></div><div class="lane"><div class="stick" style="top:34%"></div><div class="key">2</div></div><div class="lane"><div class="stick" style="top:58%;height:96px"></div><div class="key">3</div></div><div class="lane"><div class="stick" style="top:18%"></div><div class="key">4</div></div><div class="lane"><div class="key">5</div></div><div style="position:absolute;inset:0"><div class="zone z1" style="padding-left:30px">번개 손</div><div class="zone z2" style="padding-left:30px;height:25%">빠름</div><div class="zone z3" style="padding-left:30px;height:25%">좋아요</div><div class="zone z4" style="padding-left:30px">아슬아슬</div></div></div>`],
+ ['게임 뒤 광고',`<div class="pb">${logo('lg')}${esc(D.brand)}<span class="adtag">광고</span></div><div class="adimg">${slot(adSlot)}</div><h3 style="font-size:22px;margin:0 0 6px">${esc(P.adTitle)}</h3><p class="copy">${esc(P.adCopy)}</p><div class="btn ad" style="margin-bottom:8px">${esc(P.adButton)}</div><div class="btn s2" style="color:var(--muted)">결과 보기</div>`],
+ ['결과',`<p class="pb" style="color:var(--muted)">나의 막대 잡기 기록</p><div class="grow">${slot(pr[0])}</div><h3 style="margin:0;font-size:24px">${esc(pr[0].label)} · 340점</h3><p class="sub" style="margin:8px 0 20px">막대 5개 중 4개를 잡았어요.<br>친구에게 이 점수를 넘어 보라고 해 보세요.</p><div class="stack"><div class="btn p">공유</div><div class="btn s2">한 판 더</div></div>`]
+];
+
+function render(){
+document.getElementById('root').innerHTML=`
+<header class="head"><div class="hq" style="background:${K.hero};color:${K.heroInk}">${D.logo?`<img src="${esc(D.logo)}" alt="">`:ini}</div><div><h1>${esc(D.brand)}</h1><small>디자인 시스템</small></div></header>
+
+<section class="sec"><h2>색</h2><p class="lead">색 네 개만 정하면 나머지는 자동으로 계산돼요.</p>
+<div class="sw">${swInfo.map(([n,k,u])=>`<div class="swatch"><i style="background:${D.colors[k]}"></i><div><b>${n}</b><code>${hex(rgb(D.colors[k]))}</code><p>${u}</p></div></div>`).join('')}</div>
+<div class="derived">${dKeys.map(k=>`<div class="dv"><i style="background:${K[k]}"></i><b>${k}</b>${K[k]}</div>`).join('')}</div></section>
+
+<section class="sec"><h2>글꼴</h2><p class="lead">${esc(D.font.family)}</p>
+<div class="type"><div><small>제목 28px · 700</small><span style="font-size:28px;font-weight:700;letter-spacing:-.03em">내 빵을 골라 막대 잡기!</span></div><div><small>본문 16px · 400</small><span style="font-size:16px;font-weight:400">막대가 떨어지면 그 줄을 바로 눌러요.</span></div><div><small>버튼 17px · 700</small><span style="font-size:17px;font-weight:700">게임 시작</span></div></div></section>
+
+<section class="sec"><h2>부품</h2><p class="lead">버튼 모서리 ${D.radius.button}px, 카드 모서리 ${D.radius.card}px예요.</p>
+<div class="stage"><div class="row" style="margin-bottom:24px"><div class="btn p">게임 시작</div><div class="btn s2">한 판 더</div><div class="btn ad">${esc(P.adButton)}</div><span class="badge">막대 5개</span></div>
+<div class="tiles" style="margin-bottom:24px">${pr.map(p=>`<div class="tile">${slot(p)}${esc(p.label)}</div>`).join('')}</div>
+<div class="card"><b>${esc(D.brand)}</b><span>${esc(P.adCopy)}</span></div></div></section>
+
+<section class="sec"><h2>화면 5장</h2><p class="lead">실제 게임에 들어갈 화면 모습이에요.</p>
+<div class="phones">${phones.map(([n,h])=>`<div style="width:100%;display:flex;flex-direction:column;align-items:center"><p class="cap">${n}</p><div class="phone">${h}</div></div>`).join('')}</div></section>
+
+<section class="sec"><h2>공유 이미지 · 파비콘</h2><p class="lead">링크를 공유할 때 보이는 그림과 작은 아이콘이에요.</p>
+<div class="two"><div style="flex:1 1 320px;min-width:0"><div class="shareimg">${brandLine()}<div class="row2"><h3>${esc(P.title)}</h3><div class="three">${pr.map(p=>slot(p)).join('')}</div></div></div><p class="note">이 칸을 화면 캡처해 og.png로 저장해요</p></div>
+<div><div class="fav">${D.logo?`<img src="${esc(D.logo)}" alt="">`:ini}</div><p class="note">favicon.png로 저장해요</p></div></div></section>
+
+<section class="sec"><h2>Codex에 넘길 값</h2><p class="lead">아래 글을 전부 복사해서 Codex에 붙여 넣어요.</p>
+<textarea id="out" readonly></textarea><br><button class="pbtn" id="sel" type="button">전부 선택</button></section>`;
+
+const colorsLine='"colors": { '+dKeys.map(k=>`"${k}": "${K[k]}"`).join(', ')+' },';
+const design=`"design": { "font": { "family": ${JSON.stringify(D.font.family)}, "css": ${JSON.stringify(D.font.css)} }, "radius": { "button": ${D.radius.button}, "card": ${D.radius.card} } }`;
+const text=['[Codex에 넘길 값] Figma Make 디자인 시스템',colorsLine,design,'그림 파일: images/logo.png, images/item1.png, images/item2.png, images/item3.png, images/ad.png'].join('\n');
+const ta=document.getElementById('out');ta.value=text;
+document.getElementById('sel').onclick=()=>{ta.focus();ta.select();try{navigator.clipboard.writeText(text).catch(()=>{});}catch(e){}};
+}
+if(new URLSearchParams(location.search).get('view')==='design-system') render();
+</script>
+<script src="./src/catch.js"></script>
+<script src="./src/game.js"></script>
+</body>
+</html>

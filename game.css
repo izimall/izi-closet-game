@@ -1,0 +1,372 @@
+body.izi-page {
+  --izi-dark: color-mix(in srgb, var(--ink), #22120e 45%);
+  --izi-edge: color-mix(in srgb, var(--ink) 20%, var(--page));
+  --izi-petal: color-mix(in srgb, var(--hero) 28%, var(--page));
+  --izi-blossom: color-mix(in srgb, var(--hero) 53%, var(--page));
+  --izi-muted: color-mix(in srgb, var(--ink) 92%, var(--page));
+  --izi-dress: var(--hero);
+  --izi-dress-line: #ad6175;
+  --izi-knit: #f4d9a4;
+  --izi-knit-line: #a67948;
+  --izi-jeans: #a9bfd3;
+  --izi-jeans-line: #5f7c98;
+  --izi-fur: #c9936e;
+  --izi-fur-line: #975e44;
+  --izi-muzzle: #f8d6b1;
+  --izi-blush: #df8f90;
+  --izi-cabinet: #f7e5d0;
+  --izi-wood: #e7bd9b;
+  --izi-wood-line: #aa795d;
+  --izi-sparkle: #b77564;
+  --izi-gold: #f3c16f;
+  --izi-shadow: color-mix(in srgb, var(--ink) 13%, transparent);
+  min-height: 100svh;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  color: var(--ink);
+  background: var(--page);
+}
+.izi-shell {
+  width: min(100%, 28.5rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  --izi-side-padding: clamp(1rem, 5.13vw, 1.5rem);
+  padding-inline: max(var(--izi-side-padding), env(safe-area-inset-left)) max(var(--izi-side-padding), env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+}
+.izi-header, .izi-brand, .izi-store-head { display: flex; align-items: center; }
+.izi-header {
+  justify-content: space-between;
+  padding-block: 1rem .875rem;
+  border-bottom: 1px solid var(--izi-edge);
+}
+.izi-brand { gap: .5rem; }
+.izi-logo-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
+  border-radius: calc(var(--rb) * .65);
+  background: var(--izi-petal);
+}
+.izi-icon { width: 1.25rem; height: 1.25rem; flex: none; }
+.izi-wordmark { font-size: 1.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -.04em; color: var(--izi-dark); }
+.izi-tag, .izi-hero-caption {
+  border: 1px solid var(--izi-edge);
+  border-radius: 999px;
+  padding: .25rem .65rem;
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.izi-tag { background: var(--paper); }
+.izi-screen { padding-block: 1.125rem 1rem; }
+.izi-hero {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 1.625rem;
+  border: 1px solid color-mix(in srgb, var(--hero) 70%, var(--page));
+  border-radius: var(--rc);
+  background: radial-gradient(ellipse at 50% 41%, var(--paper), transparent 66%), linear-gradient(155deg, var(--izi-petal), var(--izi-blossom));
+  text-align: center;
+  overflow: hidden;
+}
+.izi-hero::before {
+  content: "";
+  position: absolute;
+  inset: .5rem;
+  border: 1px dashed var(--izi-edge);
+  border-radius: calc(var(--rc) - .375rem);
+  z-index: -1;
+}
+.izi-wardrobe { display: block; width: 100%; height: auto; margin-block: .375rem .05rem; }
+.izi-hero-caption { display: inline-block; margin-block: 0 .85rem; background: var(--page); }
+.izi-kicker { margin: 0 0 .4rem; font-size: .875rem; font-weight: 750; color: var(--ink); }
+.izi-intro { margin-bottom: 1.5rem; text-align: center; }
+.izi-heading {
+  margin: 0;
+  color: var(--izi-dark);
+  font-size: clamp(1.625rem, 7vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -.052em;
+  font-weight: 800;
+}
+.izi-intro .izi-heading { text-wrap: balance; }
+.izi-title-end { white-space: nowrap; }
+.izi-title-bear { display: inline-block; font-size: .77em; vertical-align: .11em; }
+.izi-description { margin: .65rem 0 0; color: var(--izi-muted); font-size: .9375rem; line-height: 1.6; }
+.izi-button.btn {
+  position: relative;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: .65rem .75rem;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.izi-button.btn.p { background: var(--action); color: var(--izi-dark); }
+.izi-button.btn.s2 { background: var(--izi-petal); color: var(--izi-dark); }
+.izi-button.btn.p:hover, .izi-option.ptile:hover { background: var(--izi-blossom); }
+.izi-button.btn.s2:hover, .izi-back:hover { background: var(--izi-blossom); }
+.izi-button.izi-trailing { padding-inline: 2.5rem; }
+.izi-trailing .izi-icon { position: absolute; inset-inline-end: .9rem; }
+.izi-note { margin: .75rem 0 0; color: var(--izi-muted); font-size: .875rem; text-align: center; }
+.izi-note span { margin-right: .2rem; }
+.izi-footer {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: auto;
+  padding: .875rem 0 1rem;
+  color: var(--izi-muted);
+  font-size: .875rem;
+  text-align: center;
+}
+.izi-footer span { color: var(--ink); }
+.izi-back {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 0;
+  background: none;
+  border-radius: var(--rb);
+  padding: 0 .625rem;
+  margin: -.45rem 0 .5rem -.625rem;
+  color: var(--ink);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.izi-screen-intro { display: flex; align-items: center; justify-content: space-between; gap: .375rem; }
+.izi-screen-intro .izi-heading { font-size: clamp(1.5rem, 6.2vw, 1.875rem); }
+.izi-bear { display: block; width: 4.25rem; height: auto; flex: none; }
+.izi-options { display: grid; gap: .65rem; margin-top: 1.375rem; }
+.izi-option.ptile {
+  min-height: 5.125rem;
+  width: 100%;
+  gap: .7rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--izi-edge);
+  background: var(--paper);
+  color: var(--izi-dark);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.izi-option .izi-option-art {
+  width: 3.375rem;
+  height: 3.375rem;
+  margin: 0;
+  border-radius: calc(var(--rb) * .65);
+}
+.izi-option .izi-art-dress { background: var(--izi-petal); }
+.izi-option .izi-art-knit { background: color-mix(in srgb, var(--izi-knit) 34%, var(--paper)); }
+.izi-option .izi-art-jeans { background: color-mix(in srgb, var(--izi-jeans) 32%, var(--paper)); }
+.izi-option-art svg { width: 2.1rem; height: 2.4rem; }
+.izi-option-copy { flex: 1; min-width: 0; }
+.izi-option-copy span { display: block; color: var(--ink); font-size: .875rem; font-weight: 500; }
+.izi-option[aria-pressed="true"] { background: var(--izi-petal); box-shadow: inset 0 0 0 1px var(--izi-dress-line); }
+#izi-challenge { margin-top: .75rem; }
+.izi-button.btn:disabled { opacity: .6; cursor: default; }
+.izi-hud.hud { align-items: start; margin: .75rem 0 .6rem; }
+.izi-hud > div { display: grid; font-size: .875rem; }
+.izi-hud > div:nth-child(2) { text-align: center; }
+.izi-hud > div:last-child { text-align: right; }
+.izi-hud strong { font-size: 1.5rem; line-height: 1.25; color: var(--izi-dark); font-variant-numeric: tabular-nums; }
+.izi-hud strong small { display: inline; margin-left: .2rem; font-size: .875rem; color: inherit; }
+.izi-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; margin: 0 0 .875rem; }
+.izi-progress i { height: .375rem; border-radius: 999px; background: var(--izi-petal); }
+.izi-progress i[data-state="active"] { background: var(--izi-dress-line); }
+.izi-progress i[data-state="done"] { background: var(--ink); }
+.izi-progress i[data-state="missed"] { background: #bd8c96; }
+.izi-field.field {
+  --izi-gutter: 2.5rem;
+  --izi-clothes-top: .85rem;
+  --izi-clothes-size: clamp(2.75rem, 10vw, 3.5rem);
+  --izi-field-base: 3.75rem;
+  height: clamp(10rem, calc(100svh - 18rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 24rem);
+  padding: 0 0 0 var(--izi-gutter);
+  border: 1px solid var(--izi-edge);
+  background: var(--paper);
+  isolation: isolate;
+  touch-action: manipulation;
+}
+.izi-zones {
+  position: absolute;
+  inset: calc(var(--izi-clothes-top) + var(--izi-clothes-size)) 0 var(--izi-field-base);
+  pointer-events: none;
+}
+.izi-zone {
+  position: absolute;
+  inset-inline: 0;
+  padding-inline: .3rem;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: .7rem;
+  font-weight: 700;
+  border-top: 1px dashed var(--izi-edge);
+}
+.izi-zone[data-grade="lightning"] { background: var(--izi-petal); }
+.izi-zone[data-grade="good"] { background: color-mix(in srgb, var(--hero) 13%, var(--paper)); }
+.izi-lane {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--izi-edge);
+  padding: 0;
+  background: transparent;
+  color: var(--izi-dark);
+  font: inherit;
+  cursor: pointer;
+}
+.izi-lane:focus-visible { outline-offset: -3px; }
+.izi-lane-key {
+  position: absolute;
+  bottom: .55rem;
+  display: grid;
+  place-items: center;
+  width: min(2.25rem, 90%);
+  height: 2.4rem;
+  border-radius: .65rem;
+  background: var(--izi-petal);
+  font-weight: 800;
+}
+.izi-lane[data-state="falling"] .izi-lane-key, .izi-lane[data-state="caught"] .izi-lane-key { background: var(--hero); }
+.izi-lane[data-state="missed"] .izi-lane-key { background: #eedcda; }
+.izi-field[data-stun="true"] { border-color: var(--izi-dress-line); }
+.izi-target {
+  position: absolute;
+  top: var(--izi-clothes-top);
+  width: min(90%, 3.25rem);
+  height: var(--izi-clothes-size);
+  display: grid;
+  place-items: center;
+  border-radius: .65rem;
+  pointer-events: none;
+}
+.izi-target svg { width: 90%; height: 96%; }
+.izi-lane[data-state="caught"] .izi-target, .izi-lane[data-state="missed"] .izi-target { opacity: 0; }
+.izi-lane[data-state="falling"] .izi-target { background: var(--izi-blossom); }
+.izi-feedback { position: absolute; inset: 0; pointer-events: none; }
+.izi-field-message, .izi-hit {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  border-radius: var(--rb);
+  background: var(--page);
+  color: var(--izi-dark);
+  font-weight: 800;
+  font-size: .9375rem;
+  text-align: center;
+  box-shadow: 0 2px 12px var(--izi-shadow);
+}
+.izi-field-message { top: 47%; left: 50%; transform: translate(-50%, -50%); padding: .55rem .8rem; }
+.izi-field-message:empty { display: none; }
+.izi-hit { translate: -50% -50%; padding: .25rem .5rem; background: var(--hero); font-size: .875rem; animation: izi-spark .58s ease-out both; }
+.izi-hit[data-tone="bad"], .izi-hit[data-tone="miss"] { background: var(--paper); }
+@keyframes izi-spark { 0% { scale: .45; } 45% { scale: 1.25; } 100% { scale: 1; } }
+.izi-keyboard { margin-top: .2rem; }
+.izi-result-summary { text-align: center; margin-bottom: 1rem; }
+.izi-result-summary .izi-bear { width: 6rem; margin: .25rem auto 0; }
+.izi-result-summary .izi-heading { font-size: 3.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.izi-result-summary .izi-heading small { margin-left: .25rem; font-size: 1.15rem; }
+.izi-rank { margin: .55rem 0 0; font-size: 1.125rem; font-weight: 800; color: var(--izi-dark); }
+.izi-result-summary .izi-description { margin-top: .25rem; }
+.izi-store.card { max-width: none; padding: 1rem; background: var(--paper); border: 1px solid var(--izi-edge); }
+.izi-store-head { justify-content: space-between; margin-bottom: .75rem; }
+.izi-store .izi-wordmark { font-size: 1.25rem; color: var(--izi-dark); }
+.izi-store .izi-tag { font-size: .75rem; color: var(--ink); }
+.izi-store .izi-button span { font-size: inherit; color: inherit; }
+.izi-store h2 { color: var(--izi-dark); margin-bottom: .25rem; }
+.izi-store p { margin: 0 0 .75rem; font-size: .9375rem; }
+.izi-address { display: flex; gap: .35rem; align-items: center; font-weight: 700; }
+.izi-store-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; }
+.izi-store-actions .izi-button { padding-inline: .25rem; font-size: .875rem; }
+.izi-result-actions { margin-top: .75rem; }
+.izi-round-details { margin-top: .5rem; font-size: .875rem; }
+.izi-round-details summary { cursor: pointer; padding-block: .6rem; }
+.izi-round-details ol { margin: 0; padding: 0; list-style: none; }
+.izi-round-details li { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem .5rem; border-top: 1px solid var(--izi-edge); }
+.izi-toast:not(:empty) {
+  position: fixed;
+  z-index: 10;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom));
+  width: fit-content;
+  margin: auto;
+  padding: .65rem 1rem;
+  border-radius: var(--rb);
+  background: var(--izi-dark);
+  color: var(--page);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.izi-shell :focus-visible { outline: 2px solid var(--izi-dark); outline-offset: 3px; }
+.izi-sr, .izi-clipboard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 34rem) {
+  body.izi-page {
+    background: radial-gradient(circle, var(--izi-edge) .75px, transparent 1px) center / 1.25rem 1.25rem, radial-gradient(ellipse at 50% 45%, var(--izi-blossom), var(--page) 78%);
+    padding: 1.75rem 0;
+  }
+  .izi-shell {
+    min-height: min(46rem, calc(100svh - 3.5rem));
+    border: 1px solid var(--izi-edge);
+    border-radius: calc(var(--rc) * 1.35);
+    box-shadow: 0 1.25rem 4rem var(--izi-shadow);
+  }
+}
+@media (max-width: 23rem) { .izi-wide-break { display: none; } }
+@media (pointer: coarse) {
+  .izi-keyboard { display: none; }
+}
+@media (max-height: 42rem) {
+  .izi-header { padding-block: .625rem; }
+  .izi-screen { padding-block: .75rem; }
+  .izi-hero { margin-bottom: .85rem; }
+  .izi-wardrobe { height: clamp(8rem, 31svh, 13rem); }
+  .izi-intro { margin-bottom: .85rem; }
+  .izi-screen-intro .izi-bear { width: 3.125rem; }
+  .izi-option.ptile { min-height: 4.25rem; padding-block: .35rem; }
+  .izi-options { margin-top: .75rem; }
+  .izi-hud.hud { margin-block: .45rem; }
+  .izi-progress { margin-bottom: .625rem; }
+  .izi-field.field {
+    height: clamp(9rem, calc(100svh - 14.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 22rem);
+  }
+  .izi-footer { padding-block: .5rem; }
+  .izi-shell:has(.izi-game) .izi-footer { display: none; }
+  .izi-result-summary { margin-bottom: .65rem; }
+  .izi-result-summary .izi-kicker, .izi-result .izi-store-head { display: none; }
+  .izi-result-summary .izi-bear { width: 3.75rem; }
+  .izi-result-summary .izi-heading { font-size: 2.35rem; }
+  .izi-store.card { padding: .75rem; }
+  .izi-store p { margin-bottom: .5rem; }
+  .izi-result-actions { margin-top: .5rem; }
+  .izi-result .izi-button { min-height: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .izi-hit { animation: none; }
+  .izi-lane[data-state="falling"] { background: var(--izi-petal); }
+}
