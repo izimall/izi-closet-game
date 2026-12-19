@@ -427,3 +427,8 @@ body.izi-page {
 .izi-cup-progress { height:.5rem; background:#f2d9e3; border-radius:1rem; overflow:hidden; margin:.9rem 0; }
 .izi-cup-progress span { display:block; height:100%; background:#a44665; }
 .izi-v2-item img { object-fit:contain; background:#f7efe9; }
+
+/* Keep complete garments and attached product guide text visible. */
+.izi-gallery-img { margin-top:.75rem; }
+.izi-gallery-img img { aspect-ratio:auto; height:auto; }
+.izi-v2-item .izi-photo-date { font-size:.7rem; color:var(--izi-muted); }

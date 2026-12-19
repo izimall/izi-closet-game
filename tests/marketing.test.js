@@ -55,3 +55,18 @@ test('actual photos are newest-first and duplicates/private/sold-out entries exc
  assert.equal(picks.length,8);assert.equal(new Set(picks.map(x=>x.id)).size,8);assert.equal(picks[0].id,'p8');
  const t=m.tournament(picks,()=>.5);for(let i=0;i<7;i++)assert.ok(t.choose(t.state().pair[0].id));assert.ok(t.state().winner);
 });
+test('December real photo catalog: 9 showroom items, 8 distinct real photo contenders and all 14 images',()=>{
+ const fs=require('node:fs'),path=require('node:path'),catalog=require('../src/catalog.js');
+ const showroom=m.photos(catalog),pool=m.photoTournament(catalog);
+ assert.equal(showroom.length,9);
+ assert.deepEqual(showroom.slice(0,3).map(x=>x.id),['beige-vest','purple-knit','green-top']);
+ assert.equal(pool.length,8);assert.equal(new Set(pool.map(x=>x.photoHash)).size,8);
+ assert.ok(pool.every(x=>x.worldCup===true && !x.image.endsWith('-guide.webp')));
+ const images=showroom.flatMap(x=>[x.image,...x.gallery]);
+ assert.equal(new Set(images).size,14);
+ for(const img of images)assert.ok(fs.existsSync(path.resolve(__dirname,'..',img)),img);
+ for(const type of Object.keys(m.TYPES)){const rec=m.recommendPhotos(catalog,type);assert.equal(rec.length,2);assert.ok(rec.every(x=>x.tags.includes(type)));}
+ const t=m.tournament(pool,()=>.25);const rounds=[];
+ for(let i=0;i<7;i++){const state=t.state();rounds.push(state.round);assert.ok(t.choose(state.pair[0].id));}
+ assert.deepEqual(rounds,[8,8,8,8,4,4,2]);assert.ok(t.state().winner);
+});

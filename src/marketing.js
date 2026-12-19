@@ -80,7 +80,7 @@ const IziMarketing = (() => {
       .filter(p=>{const key=p.photoHash||p.image;if(seen.has(key)||ids.has(p.id))return false;seen.add(key);ids.add(p.id);return true;});
   }
   function photoTournament(items){
-    const list=photos(items);return list.length>=8?list.slice(0,8):[];
+    const list=photos(items).filter(p=>p.worldCup!==false);return list.length>=8?list.slice(0,8):[];
   }
   function recommendPhotos(items,type,limit=2){
     const list=photos(items), relevant=list.filter(p=>p.tags.includes(type));

@@ -117,9 +117,10 @@ function mountGame(root, design, derive) {
   const products = () => marketing.photos(IZI_CATALOG);
   const priceLabel = p => Number.isInteger(p.price)&&p.price>=0?marketing.money(p.price):'가격 · 매장 문의';
   const safe = (value) => esc(String(value));
+  const photoDate = p => p.takenAt ? p.takenAt.slice(0,10).replaceAll('-','.')+' 촬영' : '촬영일 미확인';
   const art = (id) => '<div class="izi-v2-art">'+garmentIcon(id)+'</div>';
   const linkToStore = () => `<a class="btn p izi-button izi-trailing" href="${MAP}" target="_blank" rel="noopener noreferrer"><span>📍 이지 매장 위치 보기</span><span class="izi-sr"> (새 탭)</span>${icon('external')}</a>`;
-  const productCard = (p) => `<button type="button" class="izi-v2-item izi-v2-choice" data-product="${safe(p.id)}"><img loading="lazy" src="${safe(p.image)}" alt="${safe(p.name)}"><strong>${safe(p.name)}</strong><small>${priceLabel(p)}</small></button>`;
+  const productCard = (p) => `<button type="button" class="izi-v2-item izi-v2-choice" data-product="${safe(p.id)}"><img loading="lazy" src="${safe(p.image)}" alt="${safe(p.name)}"><strong>${safe(p.name)}</strong><small>${priceLabel(p)}</small><small class="izi-photo-date">${photoDate(p)}</small></button>`;
   const back = (label='처음으로') => `<button class="izi-back" type="button">${icon('back')} ${label}</button>`;
   const typeOptions = () => '<option value="">선택하지 않음</option>'+Object.entries(marketing.TYPES).map(([key,style])=>`<option value="${key}">${style.name}</option>`).join('');
   function bindBack(callback=home){ screen.querySelector('.izi-back').onclick=()=>callback(); }
@@ -130,7 +131,7 @@ function mountGame(root, design, derive) {
     });
   }
   function productDetail(item,returnTo) {
-    show('showroom', `${back('상품 목록')}${heading(safe(item.name))}<section class="izi-v2-panel"><div class="izi-v2-item"><img src="${safe(item.image)}" alt="${safe(item.name)}"><h2>${priceLabel(item)}</h2></div><p>실제 매장 상품 사진 · 가격과 판매 여부는 방문 전 확인해 주세요.</p>${linkToStore()}</section>`);
+    show('showroom', `${back('상품 목록')}${heading(safe(item.name))}<section class="izi-v2-panel"><div class="izi-v2-item"><img src="${safe(item.image)}" alt="${safe(item.name)}"><h2>${priceLabel(item)}</h2><small>${photoDate(item)}</small></div><p>${safe(item.description||'')}</p>${Array.isArray(item.gallery)?item.gallery.filter(marketing.safeImage).map((img,i)=>`<div class="izi-v2-item izi-gallery-img"><img loading="lazy" src="${safe(img)}" alt="${safe(item.name)} 추가 소개 ${i+1}"></div>`).join(''):''}<p>가격과 판매 여부는 방문 전 확인해 주세요.</p>${linkToStore()}</section>`);
     bindBack(returnTo);
   }
   function showroom(returnTo=home,filter='all'){
@@ -138,7 +139,7 @@ function mountGame(root, design, derive) {
     const filtered=filter==='all'?all:all.filter(p=>p.tags.includes(filter));
     show('showroom',`${back()}<div class="izi-screen-intro"><div><p class="izi-kicker">izi · NEW ARRIVAL</p>${heading('이지 신상품 쇼룸')}</div>${bear()}</div>
       <div class="izi-v2-chips">${[['all','전체'],...Object.entries(marketing.TYPES).map(([k,v])=>[k,v.name])].map(([k,n])=>`<button class="izi-v2-chip" type="button" data-filter="${k}" aria-pressed="${filter===k}">${n}</button>`).join('')}</div>
-      <section class="izi-v2-panel"><h2>최근 신상품</h2><p>최근 촬영한 사진부터 보여드려요.</p>${filtered.length?`<div class="izi-v2-cards">${filtered.map(productCard).join('')}</div>`:'<p class="izi-v2-empty">등록된 판매 상품이 아직 없어요. 매장에서 직접 다양한 스타일을 만나보세요.</p>'}${linkToStore()}</section>
+      <section class="izi-v2-panel"><h2>최근 신상품</h2><p>촬영일이 확인된 사진은 최신순, 이후 촬영일 미확인 상품을 보여드려요.</p>${filtered.length?`<div class="izi-v2-cards">${filtered.map(productCard).join('')}</div>`:'<p class="izi-v2-empty">등록된 판매 상품이 아직 없어요. 매장에서 직접 다양한 스타일을 만나보세요.</p>'}${linkToStore()}</section>
       `);
     bindBack(returnTo);bindProducts(()=>showroom(returnTo,filter));
     screen.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>showroom(returnTo,b.dataset.filter));
@@ -160,8 +161,8 @@ function mountGame(root, design, derive) {
     function renderMatch(){
       const {pair,round,choices,winner}=tournament.state();
       if(winner){
-        show('worldcup',`${back()}<div class="izi-result-summary">${bear('heart')}<p class="izi-kicker">나의 최애 코디</p>${heading(safe(winner.name))}</div><section class="izi-v2-panel izi-v2-style"><div class="izi-v2-item"><img src="${safe(winner.image)}" alt="${safe(winner.name)}"><strong>${priceLabel(winner)}</strong></div>${linkToStore()}${action('신상품 더 보기','izi-cup-shop',null,'s2')}</section>${action('다시 월드컵 도전','izi-cup-retry','retry')}`);
-        bindBack();screen.querySelector('#izi-cup-retry').onclick=worldCup;screen.querySelector('#izi-cup-shop').onclick=()=>showroom(renderMatch);return;
+        show('worldcup',`${back()}<div class="izi-result-summary">${bear('heart')}<p class="izi-kicker">나의 최애 코디</p>${heading(safe(winner.name))}</div><section class="izi-v2-panel izi-v2-style"><div class="izi-v2-item"><img src="${safe(winner.image)}" alt="${safe(winner.name)}"><strong>${priceLabel(winner)}</strong></div>${action('최애 코디 상세 보기','izi-cup-detail',null,'s2')}${linkToStore()}${action('신상품 더 보기','izi-cup-shop',null,'s2')}</section>${action('다시 월드컵 도전','izi-cup-retry','retry')}`);
+        bindBack();screen.querySelector('#izi-cup-retry').onclick=worldCup;screen.querySelector('#izi-cup-detail').onclick=()=>productDetail(winner,renderMatch);screen.querySelector('#izi-cup-shop').onclick=()=>showroom(renderMatch);return;
       }
       show('worldcup',`${back()}<p class="izi-kicker">이지 패션 월드컵 · ${choices+1}/7</p>${heading(round===2?'결승! 오늘의 코디는?':round+'강 · 어떤 코디가 좋아요?')}<div class="izi-cup-progress"><span style="width:${(choices+1)/7*100}%"></span></div><p class="izi-description">마음에 드는 실제 신상품 사진을 선택해 주세요.</p><section class="izi-v2-panel"><div class="izi-v2-cards izi-cup-pair">${pair.map(item=>`<button class="izi-v2-item izi-v2-choice" type="button" data-look="${safe(item.id)}"><img src="${safe(item.image)}" alt="${safe(item.name)}"><strong>${safe(item.name)}</strong></button>`).join('')}<b class="izi-cup-vs">VS</b></div></section>`);
       bindBack();screen.querySelectorAll('[data-look]').forEach(button=>button.onclick=()=>{if(tournament.choose(button.dataset.look))renderMatch();});
