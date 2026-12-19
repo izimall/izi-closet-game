@@ -109,6 +109,100 @@ function mountGame(root, design, derive) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let session;
   let resultsVersion = 0;
+  let storage;
+  try { storage = window.localStorage; } catch { storage = {getItem(){return null;},setItem(){}}; }
+  const marketing = IziMarketing;
+  const products = () => marketing.published(IZI_CATALOG);
+  const safe = (value) => esc(String(value));
+  const art = (id) => '<div class="izi-v2-art">'+garmentIcon(id)+'</div>';
+  const linkToStore = () => `<a class="btn p izi-button izi-trailing" href="${MAP}" target="_blank" rel="noopener noreferrer"><span>📍 이지 매장 위치 보기</span><span class="izi-sr"> (새 탭)</span>${icon('external')}</a>`;
+  const productCard = (p) => `<button type="button" class="izi-v2-item izi-v2-choice" data-product="${safe(p.id)}"><img loading="lazy" src="${safe(p.image)}" alt="${safe(p.name)}"><strong>${safe(p.name)}</strong><small>${marketing.money(p.price)}</small></button>`;
+  const back = (label='처음으로') => `<button class="izi-back" type="button">${icon('back')} ${label}</button>`;
+  const typeOptions = () => '<option value="">선택하지 않음</option>'+Object.entries(marketing.TYPES).map(([key,style])=>`<option value="${key}">${style.name}</option>`).join('');
+  function bindBack(callback=home){ screen.querySelector('.izi-back').onclick=()=>callback(); }
+  function bindProducts(returnTo) {
+    screen.querySelectorAll('[data-product]').forEach(button=>button.onclick=()=>{
+      const item=products().find(p=>p.id===button.dataset.product);
+      if(item)productDetail(item,returnTo);
+    });
+  }
+  function productDetail(item,returnTo) {
+    show('showroom', `${back('상품 목록')}${heading(safe(item.name))}<section class="izi-v2-panel"><div class="izi-v2-item"><img src="${safe(item.image)}" alt="${safe(item.name)}"><h2>${marketing.money(item.price)}</h2></div><p>매장 판매 상품 · 재고와 가격은 방문 전 확인해 주세요.</p>${linkToStore()}</section>`);
+    bindBack(returnTo);
+  }
+  function showroom(returnTo=home,filter='all'){
+    const all=products();
+    const filtered=filter==='all'?all:all.filter(p=>p.tags.includes(filter));
+    show('showroom',`${back()}<div class="izi-screen-intro"><div><p class="izi-kicker">이지 · 코디 발견</p>${heading('이지의 옷장')}</div>${bear()}</div>
+      <div class="izi-v2-chips">${[['all','전체'],...Object.entries(marketing.TYPES).map(([k,v])=>[k,v.name])].map(([k,n])=>`<button class="izi-v2-chip" type="button" data-filter="${k}" aria-pressed="${filter===k}">${n}</button>`).join('')}</div>
+      <section class="izi-v2-panel"><h2>매장 신상품</h2>${filtered.length?`<div class="izi-v2-cards">${filtered.map(productCard).join('')}</div>`:'<p class="izi-v2-empty">등록된 판매 상품이 아직 없어요. 매장에서 직접 다양한 스타일을 만나보세요.</p>'}${linkToStore()}</section>
+      <section class="izi-v2-panel"><h2>코디 아이디어</h2><p>게임용 스타일 일러스트예요. 실제 재고와는 다를 수 있어요.</p><div class="izi-v2-cards">${Object.entries(marketing.TYPES).filter(([k])=>filter==='all'||filter===k).map(([,t])=>`<div class="izi-v2-item">${art(t.art)}<strong>${t.name}</strong><small>${t.ideas[0]}</small></div>`).join('')}</div></section>`);
+    bindBack(returnTo);bindProducts(()=>showroom(returnTo,filter));
+    screen.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>showroom(returnTo,b.dataset.filter));
+  }
+  function collection(){
+    const rec=marketing.current(storage);
+    show('collection',`${back()}<div class="izi-screen-intro"><div><p class="izi-kicker">나의 기록</p>${heading('곰돌이 컬렉션')}</div>${bear()}</div>
+      <section class="izi-v2-panel"><h2>내 옷장 ${rec.collection.length}/3</h2><div class="izi-v2-collection">${STYLES.map(style=>`<div class="izi-v2-item ${rec.collection.includes(style.id)?'':'locked'}">${bear(rec.collection.includes(style.id)?'heart':'')}<strong>${marketing.TYPES[marketing.BY_STYLE[style.id]].name}</strong><small>${rec.collection.includes(style.id)?'획득 완료':'아직 미획득'}</small></div>`).join('')}</div><p>${rec.collection.length===3?'세 가지 스타일을 모두 모았어요!':'각 스타일로 게임을 한 번씩 완료하면 곰돌이를 모을 수 있어요.'}</p></section>
+      <section class="izi-v2-panel"><h2>개인 기록</h2><div class="izi-v2-metrics"><div><strong>${rec.best}점</strong>최고 기록</div><div><strong>${rec.played}회</strong>게임 완료</div><div><strong>${rec.days}일</strong>참여일</div></div><p>이 기기에서 저장한 기록이에요. 브라우저 변경·데이터 삭제 시 초기화될 수 있어요.</p></section>${action('다른 스타일 도전하기','izi-collect-play','arrow')}`);
+    bindBack();screen.querySelector('#izi-collect-play').onclick=select;
+  }
+  function worldCup(){
+    const tournament=marketing.tournament();
+    function renderMatch(){
+      const {pair,round,choices,winner}=tournament.state();
+      if(winner){
+        const type=marketing.TYPES[winner.type];
+        show('worldcup',`${back()}<div class="izi-result-summary">${bear('heart')}<p class="izi-kicker">나의 최애 코디</p>${heading(winner.name)}<p class="izi-description">${winner.description}</p></div><section class="izi-v2-panel izi-v2-style">${art(winner.art)}<h2>${type.name}</h2><p>${type.description}</p>${linkToStore()}${action('관련 스타일 더 보기','izi-cup-shop',null,'s2')}</section>${action('다시 월드컵 도전','izi-cup-retry','retry')}`);
+        bindBack();screen.querySelector('#izi-cup-retry').onclick=worldCup;screen.querySelector('#izi-cup-shop').onclick=()=>showroom(renderMatch,winner.type);
+        return;
+      }
+      show('worldcup',`${back()}<p class="izi-kicker">패션 월드컵 · ${choices+1}/7</p>${heading(round===2?'결승! 오늘의 코디는?':round+'강 · 어떤 코디가 좋아요?')}<p class="izi-description">마음에 드는 스타일 하나를 선택해 주세요. 코디 일러스트는 실제 상품 사진이 아니에요.</p><section class="izi-v2-panel"><div class="izi-v2-cards">${pair.map(item=>`<button class="izi-v2-item izi-v2-choice" type="button" data-look="${item.id}">${art(item.art)}<strong>${item.name}</strong><small>${item.description}</small></button>`).join('')}</div></section>`);
+      bindBack();screen.querySelectorAll('[data-look]').forEach(button=>button.onclick=()=>{if(tournament.choose(button.dataset.look))renderMatch();});
+    }
+    renderMatch();
+  }
+  function recommendation(type){
+    const info=marketing.TYPES[type];
+    const recommended=marketing.recommend(IZI_CATALOG,type);
+    return `<section class="izi-v2-panel izi-v2-style"><h2>나의 코디 취향 · ${info.name}</h2><p>${info.description}</p><div class="izi-v2-cards">${recommended.length?recommended.map(productCard).join(''):info.ideas.map(idea=>`<div class="izi-v2-item">${art(info.art)}<strong>${idea}</strong><small>코디 아이디어 · 재고 미확인</small></div>`).join('')}</div>${action('이지 옷장 둘러보기','izi-result-showroom',null,'s2')}</section>`;
+  }
+  async function shareResult(total,type,notify){
+    const text=shareText(total)+' 나의 코디 취향은 '+marketing.TYPES[type].name+'!';
+    const url=marketing.shareUrl(location.href);
+    if(navigator.share){
+      try{await navigator.share({title:TITLE,text,url});notify('공유했어요!');return;}catch(e){if(e.name==='AbortError')return;}
+    }
+    await copy(text+'\n'+url,'점수와 게임 링크가 복사되었어요!',notify);
+  }
+  async function downloadCard(total,type,story,notify){
+    try{
+      const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=story?1920:1080;
+      const ctx=canvas.getContext('2d');if(!ctx)throw Error('No canvas');
+      const h=canvas.height;
+      ctx.fillStyle='#fff9f2';ctx.fillRect(0,0,1080,h);
+      ctx.strokeStyle='#e5b4bf';ctx.lineWidth=9;ctx.strokeRect(44,44,992,h-88);
+      const y=story?260:70;
+      ctx.textAlign='center';ctx.fillStyle='#795548';ctx.font='bold 47px sans-serif';ctx.fillText('이지(izi) · 옷장 챌린지',540,y+72);
+      // Render existing teddy vector with resolved CSS variables into the image.
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 122">'+teddy(rankFor(total)[1])+'</svg>';
+      const css=getComputedStyle(document.body);
+      const resolved=svg.replace(/var\((--[a-z0-9-]+)\)/g,(_,name)=>css.getPropertyValue(name).trim()||'#c9936e');
+      const blob=new Blob([resolved],{type:'image/svg+xml'}),iconUrl=URL.createObjectURL(blob);
+      try{
+        const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=iconUrl;});
+        ctx.drawImage(img,390,y+108,300,300);
+      }finally{URL.revokeObjectURL(iconUrl);}
+      ctx.fillStyle='#a45270';ctx.font='bold 112px sans-serif';ctx.fillText(total+'점',540,y+550);
+      ctx.fillStyle='#795548';ctx.font='bold 55px sans-serif';ctx.fillText(marketing.TYPES[type].name,540,y+641);
+      ctx.font='35px sans-serif';ctx.fillText('너는 몇 점까지 받을 수 있어?',540,y+730);
+      ctx.fillStyle='#a45270';ctx.font='bold 30px sans-serif';ctx.fillText('izi-closet-game.vercel.app',540,y+810);
+      ctx.fillStyle='#795548';ctx.font='28px sans-serif';ctx.fillText('대전 동구 이지 여성의류',540,y+865);
+      const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!png)throw Error('Image unavailable');
+      const url=URL.createObjectURL(png),a=document.createElement('a');a.href=url;a.download='izi-'+(story?'story':'score')+'-'+total+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);notify('결과 이미지가 준비되었어요!');
+    }catch{notify('이미지 저장이 어려워요. 점수 링크 공유를 이용해 주세요.');}
+  }
+
 
   function show(name, markup, focus = true) {
     session?.stop();
@@ -128,8 +222,14 @@ function mountGame(root, design, derive) {
       ${heading(`곰돌이의 ${BRAND} <span class="izi-title-end">옷장 <span class="izi-title-bear">🧸</span></span>`)}
       <p class="izi-description">귀여운 곰돌이와 함께 떨어지는 옷을 잡아보세요!<br class="izi-wide-break"> 높은 위치에서 빠르게 잡을수록 점수가 올라가요.</p></div>
       ${action('게임 시작하기', 'izi-start', 'arrow', 'p', 'izi-trailing')}
-      <p class="izi-note"><span aria-hidden="true">✧</span> 5번의 기회로 최고 점수에 도전해요!</p>`, focus);
+      <p class="izi-note"><span aria-hidden="true">✧</span> 5번의 기회로 최고 점수에 도전해요!</p>
+      <div class="izi-v2-panel"><p class="izi-kicker">이번 달 · ${marketing.seasonal()}</p><div class="izi-v2-nav">
+      ${action('옷장 둘러보기','izi-home-shop',null,'s2')}${action('패션 월드컵','izi-home-cup',null,'s2')}${action('곰돌이 컬렉션','izi-home-collection',null,'s2')}
+      <a class="btn s2 izi-button" href="${MAP}" target="_blank" rel="noopener noreferrer">매장 위치</a></div></div>`, focus);
     screen.querySelector('#izi-start').onclick = select;
+    screen.querySelector('#izi-home-shop').onclick = ()=>showroom();
+    screen.querySelector('#izi-home-cup').onclick = worldCup;
+    screen.querySelector('#izi-home-collection').onclick = collection;
   }
 
   function select() {
@@ -140,13 +240,14 @@ function mountGame(root, design, derive) {
       <div class="izi-options">${STYLES.map((style, i) => `<button class="ptile izi-option" type="button" data-style="${i}">
         <span class="slot izi-option-art izi-art-${style.id}">${garmentIcon(style.id)}</span>
         <span class="izi-option-copy"><strong>${style.mark} ${style.name}</strong><span>${style.caption}</span></span>${icon('arrow')}</button>`).join('')}</div>
+      <details class="izi-v2-detail"><summary>취향도 알려주세요 (선택)</summary><label for="izi-taste1">오늘 어떤 느낌의 옷이 좋아요?</label><select id="izi-taste1">${typeOptions()}</select><label for="izi-taste2">평소 즐겨 입는 스타일은?</label><select id="izi-taste2">${typeOptions()}</select></details>
       ${action('도전 시작하기', 'izi-challenge', 'arrow', 'p', 'izi-trailing')}`);
     screen.querySelector('.izi-back').onclick = () => home();
     const options = screen.querySelectorAll('[data-style]');
     const start = screen.querySelector('#izi-challenge');
     let choice;
     start.disabled = true;
-    start.onclick = () => { if (choice) play(choice); };
+    start.onclick = () => { if (choice) play({...choice,taste:marketing.classify(choice.id,[screen.querySelector('#izi-taste1').value,screen.querySelector('#izi-taste2').value])}); };
     for (const option of options) {
       option.setAttribute('aria-pressed', 'false');
       option.onclick = () => {
@@ -264,12 +365,15 @@ function mountGame(root, design, derive) {
     session.start();
   }
 
-  function result(choice, total, records) {
+  function result(choice, total, records, recordNew=true) {
+    const type=choice.taste || marketing.classify(choice.id);
+    if(recordNew)marketing.remember(storage,choice.id,total);
     const [rank, reaction] = rankFor(total);
     const caught = records.filter(({ ms }) => ms !== null).length;
     show('result', `<div class="izi-result-summary"><p class="izi-kicker">나의 옷장 기록</p>${bear(reaction)}
       ${heading(`<span class="izi-sr">최종 점수 </span>${total}<small>점</small>`)}
       <p class="izi-rank">${rank}</p><p class="izi-description">${choice.name} · ${ROUNDS}번 중 ${caught}번 잡았어요</p></div>
+      ${recommendation(type)}
       <section class="card izi-store" aria-labelledby="izi-store-title">
         <div class="izi-store-head"><div class="izi-brand" aria-hidden="true">${logo}</div><span class="izi-tag">매장 안내</span></div>
         <h2 id="izi-store-title">${BRAND} 여성 의류</h2>
@@ -278,6 +382,7 @@ function mountGame(root, design, derive) {
         <a class="btn p izi-button izi-trailing" href="${MAP}" target="_blank" rel="noopener noreferrer"><span>📍 이지 매장 위치 보기</span><span class="izi-sr"> (새 탭)</span>${icon('external')}</a>
         <div class="izi-store-actions">${action('📋 주소 복사하기', 'izi-address-copy', null, 's2')}${action('📤 내 점수 공유하기', 'izi-share', null, 's2')}</div>
       </section>
+      <section class="izi-v2-panel"><h2>친구에게 내 기록 자랑하기</h2><p>점수와 나의 코디 취향을 함께 공유해 보세요.</p><div class="izi-v2-share">${action('정사각 결과 이미지 저장','izi-square',null,'s2')}${action('스토리용 이미지 저장','izi-story',null,'s2')}${action('곰돌이 컬렉션 확인','izi-result-collection',null,'s2')}</div></section>
       <div class="izi-result-actions">${action('🔄 다시 도전하기', 'izi-retry', null)}</div>
       <details class="izi-round-details"><summary>회차별 기록</summary><ol>
         ${records.map(({ grade, points, ms }, index) => `<li><span>${index + 1}회 · ${MARKS[grade]}</span><span>${points}점 · ${ms === null ? '–' : formatSeconds(ms)}</span></li>`).join('')}
@@ -293,7 +398,12 @@ function mountGame(root, design, derive) {
       toastTimer = setTimeout(() => { toast.textContent = ''; }, 3200);
     };
     screen.querySelector('#izi-address-copy').onclick = () => copy(ADDRESS, '주소가 복사되었어요!', notify);
-    screen.querySelector('#izi-share').onclick = () => copy(shareText(total), '점수 공유 문구가 복사되었어요!', notify);
+    screen.querySelector('#izi-share').onclick = () => shareResult(total,type,notify);
+    screen.querySelector('#izi-square').onclick = () => downloadCard(total,type,false,notify);
+    screen.querySelector('#izi-story').onclick = () => downloadCard(total,type,true,notify);
+    screen.querySelector('#izi-result-showroom').onclick = () => showroom(()=>result(choice,total,records,false),type);
+    bindProducts(()=>result(choice,total,records,false));
+    screen.querySelector('#izi-result-collection').onclick=collection;
     screen.querySelector('#izi-retry').onclick = select;
   }
 
